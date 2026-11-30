@@ -49,6 +49,12 @@ else
 fi
 stow -d ~/.dotfiles -t ~ emacs
 
+# kmonad config + keyboard auto-detect scripts (macOS: uses iokit-name)
+# note: start-kmonad.sh also needs ~/.config/list-keyboards (not tracked)
+if [ "$(uname)" == "Darwin" ]; then
+  stow -d ~/.dotfiles -t ~ kmonad
+fi
+
 
 # install oh-my-zsh
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"

@@ -1,0 +1,144 @@
+;; Haukur's Keyboard config, with all the keymaps
+;; run ./list-keyboards to get name
+
+(defcfg
+  ;; input  (iokit-name "Apple Internal Keyboard / Trackpad") 
+  input (iokit-name "Ducky One 3 SF RGB")
+  ;; input (iokit-name "Ducky One2 SF RGB")
+
+  ;; input  (iokit-name) 
+  output (kext)
+  fallthrough true
+  allow-cmd true
+)
+
+(defsrc
+  esc  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft up
+  fn   lctl lalt lmet           spc            rmet ralt left down rght
+)
+
+;; Below, I use `around' to compose `layer-toggle' with `fn' (instead
+;; of using `layer-toggle' directly) so that the `fn' keypress
+;; actually gets emitted. This matters when using an application that
+;; can use `fn' as a modifier (like Emacs).
+
+(defalias fn (around (layer-toggle function) fn))
+                    
+(deflayer default
+  caps           brdn brup lp   mctl bldn blup prev pp   next mute vold         volu
+  _              _    _    _    _    _    _    _    _    _    _    _            _     _
+  @tabb          _    _    _    _    _    _    _    _    _    _    _            _     _
+  @custom-esc    _    _    _    _    _    _    _    _    _    _    _            _
+  @leftshift     _    _    _    _    _    _    _    _    _    _    @rightshift  _        
+  @fn            _    _    _              spc            _    _    _            _     _
+)
+
+;; NEW: Shifted layer where space becomes underscore
+(deflayer shifted
+  _              _    _    _    _    _    _    _    _    _    _    _            _
+  _              _    _    _    _    _    _    _    _    _    _    _            _     _
+  _              _    _    _    _    _    _    _    _    _    _    _            _     _
+  _              _    _    _    _    _    _    _    _    _    _    _            _
+  _              _    _    _    _    _    _    _    _    _    _    _            _        
+  _              _    _    _              S--            _    _    _            _     _
+)
+
+;; =========================== CUSTOM ==================================================
+
+(deflayer function
+  _    f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _              _              _    _    _    _    _
+)
+
+;; pressing capslock is esc, holding capslock is ctrl
+(defalias
+  custom-esc (tap-hold-next-release 150 esc lctl)
+)
+
+;; MODIFIED: parenthesis on shift TAP, but also layer-toggle to shifted layer when HELD
+(defalias
+  leftshift  (tap-hold-next-release 100 \( (around lsft (layer-toggle shifted)))
+  rightshift (tap-hold-next-release 100 \) (around rsft (layer-toggle shifted)))
+)
+
+;; for navigation with tab and yabai
+(defalias
+  ;; desktop navigation (when yabai fails)
+  ;; space0 C-1
+  ;; space1 C-2
+  ;; space2 C-3
+  ;; space3 C-4
+  ;; space4 C-5
+  ;; space5 C-6
+  ;; space6 C-7
+  ;; space7 C-8
+  ;; space8 C-9
+
+  ;; desktop navigation with yabai
+  space0 (cmd-button "sudo -u sigurdurhaukur yabai -m space --focus 1")
+  space1 (cmd-button "sudo -u sigurdurhaukur yabai -m space --focus 2")
+  space2 (cmd-button "sudo -u sigurdurhaukur yabai -m space --focus 3")
+  space3 (cmd-button "sudo -u sigurdurhaukur yabai -m space --focus 4")
+  space4 (cmd-button "sudo -u sigurdurhaukur yabai -m space --focus 5")
+  space5 (cmd-button "sudo -u sigurdurhaukur yabai -m space --focus 6")
+  space6 (cmd-button "sudo -u sigurdurhaukur yabai -m space --focus 7")
+  space7 (cmd-button "sudo -u sigurdurhaukur yabai -m space --focus 8")
+  space8 (cmd-button "sudo -u sigurdurhaukur yabai -m space --focus 9")
+
+  ;; window navigation
+  west   (cmd-button "sudo -u sigurdurhaukur yabai -m window --focus west")
+  south  (cmd-button "sudo -u sigurdurhaukur yabai -m window --focus south")
+  north  (cmd-button "sudo -u sigurdurhaukur yabai -m window --focus north")
+  east   (cmd-button "sudo -u sigurdurhaukur yabai -m window --focus east")
+
+  ;; send window to desktop
+  send1 (cmd-button "sudo -u sigurdurhaukur yabai -m window --space 1 --focus")
+  send2 (cmd-button "sudo -u sigurdurhaukur yabai -m window --space 2 --focus")
+  send3 (cmd-button "sudo -u sigurdurhaukur yabai -m window --space 3 --focus")
+  send4 (cmd-button "sudo -u sigurdurhaukur yabai -m window --space 4 --focus")
+  send5 (cmd-button "sudo -u sigurdurhaukur yabai -m window --space 5 --focus")
+  send6 (cmd-button "sudo -u sigurdurhaukur yabai -m window --space 6 --focus")
+  send7 (cmd-button "sudo -u sigurdurhaukur yabai -m window --space 7 --focus")
+  send8 (cmd-button "sudo -u sigurdurhaukur yabai -m window --space 8 --focus")
+  send9 (cmd-button "sudo -u sigurdurhaukur yabai -m window --space 9 --focus")
+
+  ;; open applications
+  firefox (cmd-button "sudo -u sigurdurhaukur open /Applications/Firefox.app")
+  alacritty (cmd-button "sudo -u sigurdurhaukur open /Applications/Alacritty.app")
+
+  ;; holding command inside navgtion layer triggers organize window layer
+  windoworg (layer-toggle organizewindows)
+  left  (cmd-button "sudo -u sigurdurhaukur yabai -m window --swap west")
+  down  (cmd-button "sudo -u sigurdurhaukur yabai -m window --swap south")
+  up    (cmd-button "sudo -u sigurdurhaukur yabai -m window --swap north")
+  right (cmd-button "sudo -u sigurdurhaukur yabai -m window --swap east")
+
+  ;; pressing tab is tab, holding tab triggers navigation layer
+  tabb (tap-hold-next-release 150 tab (layer-toggle navgtion))
+)
+
+(deflayer navgtion
+  _    _           _       _       _         _      _      _        _      _       _        _        _    
+  _    @send1      @send2  @send3  @send4    @send5 @send6 @send7  @send8  @send9  _        _        _   _
+  _    @space5     @space6 @space7 @space8   _      _      @space0 @space1 @space2 @space3  @space4  _   _
+  _    @alacritty  _       _       @firefox  _      @west  @south  @north  @east   _        _        _
+  _    _           _       _       _         _      _      _       _       _       _        _        _
+  _    _           _       @windoworg               _                      _       _        _        _   _
+)
+
+(deflayer organizewindows
+  _    _    _    _    _    _    _      _      _    _    _    _    _ 
+  _    _    _    _    _    _    _      _      _    _    _    _    _    _
+  _    _    _    _    _    _    _      _      _    _    _    _    _    _
+  _    _    _    _    _    _    @left  @down  @up  @right    _    _    _
+  _    _    _    _    _    _    _      _      _    _    _    _    _
+  _    _    _    _              _                  _    _    _    _    _
+)
