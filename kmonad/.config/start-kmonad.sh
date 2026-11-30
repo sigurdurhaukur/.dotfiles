@@ -6,6 +6,14 @@ CONFIG="/Users/sigurdurhaukur/.config/haukur-keymaps.kbd"
 TMPCONFIG="/tmp/kmonad-active.kbd"
 LIST_KEYBOARDS="/Users/sigurdurhaukur/.config/list-keyboards"
 
+# Ask for the sudo password up front, in the foreground. The sudo calls
+# below use -n so they fail fast instead of hanging in the background
+# waiting for a password prompt that can never be shown.
+if ! sudo -v; then
+  echo "ERROR: sudo authentication failed (run from a real terminal)." >&2
+  exit 1
+fi
+
 # Priority order: external keyboards first, internal as fallback.
 # Add/remove names here as needed (must match list-keyboards output exactly).
 PRIORITY=(
@@ -35,12 +43,12 @@ echo "Detected keyboard: $KEYBOARD"
 sed "s|^  input (iokit-name \"[^\"]*\")|  input (iokit-name \"$KEYBOARD\")|" "$CONFIG" > "$TMPCONFIG"
 
 # Kill any running kmonad instance (runs as root, so pkill needs sudo).
-if sudo pkill -x kmonad 2>/dev/null; then
+if sudo -n pkill -x kmonad 2>/dev/null; then
   echo "Stopped existing kmonad."
   sleep 0.5
 fi
 
 echo "Starting kmonad with: $TMPCONFIG"
 # Run in background so callers (e.g. watch-keyboard.sh) are not blocked.
-sudo kmonad "$TMPCONFIG" &
+sudo -n kmonad "$TMPCONFIG" &
 echo "kmonad PID: $!"
