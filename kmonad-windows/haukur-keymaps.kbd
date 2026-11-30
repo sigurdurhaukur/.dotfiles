@@ -1,0 +1,101 @@
+;; Haukur's keyboard config -- Windows port of kmonad/.config/haukur-keymaps.kbd
+;;
+;; Differences from the macOS version:
+;;  - input/output use the Windows low-level hook instead of iokit/kext, so it
+;;    applies to every keyboard at once (no per-keyboard detection needed).
+;;  - The yabai cmd-buttons are replaced by key chords that GlazeWM binds
+;;    (see glazewm/.glzr/glazewm/config.yaml). Faster than spawning processes.
+;;  - fn is handled in keyboard hardware on Windows, so there is no fn/function
+;;    layer, and the macOS media keys on the F-row are dropped.
+
+(defcfg
+  input  (low-level-hook)
+  output (send-event-sink)
+  fallthrough true
+  allow-cmd false
+)
+
+(defsrc
+  esc  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft up
+  lctl lmet lalt           spc            ralt rctl left down rght
+)
+
+(deflayer default
+  _              _    _    _    _    _    _    _    _    _    _    _            _
+  _              _    _    _    _    _    _    _    _    _    _    _            _     _
+  @tabb          _    _    _    _    _    _    _    _    _    _    _            _     _
+  @custom-esc    _    _    _    _    _    _    _    _    _    _    _            _
+  @leftshift     _    _    _    _    _    _    _    _    _    _    @rightshift  _
+  _              _    _                   spc            _    _    _    _     _
+)
+
+;; Shifted layer where space becomes underscore
+(deflayer shifted
+  _              _    _    _    _    _    _    _    _    _    _    _            _
+  _              _    _    _    _    _    _    _    _    _    _    _            _     _
+  _              _    _    _    _    _    _    _    _    _    _    _            _     _
+  _              _    _    _    _    _    _    _    _    _    _    _            _
+  _              _    _    _    _    _    _    _    _    _    _    _            _
+  _              _    _                   S--            _    _    _    _     _
+)
+
+;; pressing capslock is esc, holding capslock is ctrl
+(defalias
+  custom-esc (tap-hold-next-release 150 esc lctl)
+)
+
+;; parenthesis on shift TAP, shifted layer when HELD
+(defalias
+  leftshift  (tap-hold-next-release 100 \( (around lsft (layer-toggle shifted)))
+  rightshift (tap-hold-next-release 100 \) (around rsft (layer-toggle shifted)))
+)
+
+;; Navigation via GlazeWM. Same physical layout as the yabai version.
+(defalias
+  ;; focus workspace N  (GlazeWM: alt+N)
+  ws1 A-1  ws2 A-2  ws3 A-3  ws4 A-4  ws5 A-5
+  ws6 A-6  ws7 A-7  ws8 A-8  ws9 A-9
+
+  ;; move window to workspace N and follow it  (GlazeWM: alt+shift+N)
+  send1 A-S-1  send2 A-S-2  send3 A-S-3
+  send4 A-S-4  send5 A-S-5  send6 A-S-6
+  send7 A-S-7  send8 A-S-8  send9 A-S-9
+
+  ;; focus window in direction  (GlazeWM: alt+hjkl)
+  west A-h  south A-j  north A-k  east A-l
+
+  ;; move window in direction  (GlazeWM: alt+shift+hjkl)
+  left A-S-h  down A-S-j  up A-S-k  right A-S-l
+
+  ;; launch apps  (GlazeWM: alt+enter = Windows Terminal, alt+b = Firefox)
+  term    A-ret
+  browser A-b
+
+  ;; holding win inside the navigation layer switches to organizewindows
+  windoworg (layer-toggle organizewindows)
+
+  ;; pressing tab is tab, holding tab triggers navigation layer
+  tabb (tap-hold-next-release 150 tab (layer-toggle navgtion))
+)
+
+(deflayer navgtion
+  _    _           _       _       _         _      _      _       _      _      _      _      _
+  _    @send1      @send2  @send3  @send4    @send5 @send6 @send7  @send8 @send9 _      _      _   _
+  _    @ws6        @ws7    @ws8    @ws9      _      _      @ws1    @ws2   @ws3   @ws4   @ws5   _   _
+  _    @term       _       _       @browser  _      @west  @south  @north @east  _      _      _
+  _    _           _       _       _         _      _      _       _      _      _      _      _
+  _    @windoworg  _                         _                     _      _      _      _      _
+)
+
+(deflayer organizewindows
+  _    _    _    _    _    _    _      _      _    _       _    _    _
+  _    _    _    _    _    _    _      _      _    _       _    _    _    _
+  _    _    _    _    _    _    _      _      _    _       _    _    _    _
+  _    _    _    _    _    _    @left  @down  @up  @right  _    _    _
+  _    _    _    _    _    _    _      _      _    _       _    _    _
+  _    _    _                   _                  _       _    _    _    _
+)
