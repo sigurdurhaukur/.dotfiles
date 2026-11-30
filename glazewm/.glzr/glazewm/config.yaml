@@ -263,11 +263,14 @@ keybindings:
     bindings: ['alt+enter']
 
   # Launch Firefox (kmonad: hold tab + f).
-  - commands: ['shell-exec "C:/Program Files/Mozilla Firefox/firefox.exe"']
+  # Don't quote paths here: GlazeWM passes the quotes through literally and the
+  # "file not found" dialog it then shows locks up the keyboard. Use names that
+  # Windows can resolve (App Paths / PATH) instead.
+  - commands: ['shell-exec firefox']
     bindings: ['alt+b']
 
   # Launch Spacemacs in WSL via WSLg (no console window).
-  - commands: ['shell-exec "C:/Program Files/WSL/wslg.exe" -d Ubuntu --cd ~ -- /snap/bin/emacs']
+  - commands: ['shell-exec wslg -d Ubuntu --cd ~ -- /snap/bin/emacs']
     bindings: ['alt+e']
 
   # Focus the next/previous active workspace defined in `workspaces` config.
