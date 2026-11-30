@@ -69,6 +69,8 @@ This function should only modify configuration layer settings."
                treemacs-use-filewatch-mode t
                treemacs-use-git-mode 'deferred)
 
+     claude-code
+
      ;; --- languages, wired to lsp for real completion/go-to-def ---
      (python :variables
              python-backend 'lsp
@@ -775,18 +777,18 @@ This function is called at the very end of Spacemacs initialization."
    '(package-selected-packages
      '(ace-link aggressive-indent all-the-icons auto-compile auto-highlight-symbol
                 auto-yasnippet avy-jump-helm-line browse-at-remote
-                centered-cursor-mode citar clean-aindent-mode code-cells
-                code-review column-enforce-mode company-c-headers cpp-auto-include
-                csv-mode cython-mode dap-mode define-word devdocs diff-hl diminish
-                dired-quick-sort disable-mouse disaster dotenv-mode drag-stuff
-                dumb-jump eat edit-indirect elisp-def elisp-demos elisp-slime-nav
-                emr esh-help eshell-prompt-extras eshell-z eval-sexp-fu evil-anzu
-                evil-args evil-cleverparens evil-collection evil-easymotion
-                evil-escape evil-evilified-state evil-exchange evil-ghostel
-                evil-goggles evil-iedit-state evil-indent-plus evil-lion
-                evil-lisp-state evil-matchit evil-mc evil-nerd-commenter
-                evil-numbers evil-surround evil-textobj-line evil-tutor
-                evil-unimpaired evil-visual-mark-mode evil-visualstar
+                centered-cursor-mode citar claude-code-ide clean-aindent-mode
+                code-cells code-review column-enforce-mode company-c-headers
+                cpp-auto-include csv-mode cython-mode dap-mode define-word devdocs
+                diff-hl diminish dired-quick-sort disable-mouse disaster
+                dotenv-mode drag-stuff dumb-jump eat edit-indirect elisp-def
+                elisp-demos elisp-slime-nav emr esh-help eshell-prompt-extras
+                eshell-z eval-sexp-fu evil-anzu evil-args evil-cleverparens
+                evil-collection evil-easymotion evil-escape evil-evilified-state
+                evil-exchange evil-ghostel evil-goggles evil-iedit-state
+                evil-indent-plus evil-lion evil-lisp-state evil-matchit evil-mc
+                evil-nerd-commenter evil-numbers evil-surround evil-textobj-line
+                evil-tutor evil-unimpaired evil-visual-mark-mode evil-visualstar
                 expand-region eyebrowse fancy-battery flycheck-elsa
                 flycheck-package gendoxy gh-md git-link git-messenger git-modes
                 git-timemachine gitignore-templates golden-ratio google-c-style
@@ -809,8 +811,9 @@ This function is called at the very end of Spacemacs initialization."
                 string-inflection symbol-overlay symon term-cursor terminal-here
                 toc-org treemacs-evil treemacs-icons-dired treemacs-magit
                 treemacs-persp treemacs-projectile undo-fu-session unfill
-                vi-tilde-fringe volatile-highlights vundo web-beautify wgrep winum
-                writeroom-mode ws-butler yaml-mode yapfify yasnippet-snippets))
+                vi-tilde-fringe volatile-highlights vundo web-beautify web-server
+                websocket wgrep winum writeroom-mode ws-butler yaml-mode yapfify
+                yasnippet-snippets))
    '(safe-local-variable-directories
      '("/Users/sigurdurhaukur/Documents/rug/cognitive-modelling-practical/haukur_report/")))
   (custom-set-faces
